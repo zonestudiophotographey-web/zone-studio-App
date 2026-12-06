@@ -12,9 +12,9 @@ class User(Base):
         CheckConstraint("role IN ('client', 'admin')", name="valid_role"),
     )
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
     display_name: Mapped[str] = mapped_column(String(100), nullable=False)
-    email: Mapped[str] = mapped_column(String(320), unique=True, index=True, nullable=False)
+    email: Mapped[str] = mapped_column(String(320), unique=True, nullable=False)
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
     role: Mapped[str] = mapped_column(String(20), nullable=False, default="client", server_default="client")
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
